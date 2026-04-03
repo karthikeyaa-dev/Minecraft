@@ -1,10 +1,30 @@
 [project]
 name = "voxelengine"
 version = "0.1.0"
-requires-python = ">=3.14"
-dependencies = [
-    "moderngl>=5.12.0",
-    "numba>=0.65.0",
-    "pygame>=2.6.1",
-    "pyglm>=2.8.3",
+description = "A voxel engine built with ModernGL and Pygame"
+requires-python = ">=3.11,<3.14"
+authors = [
+    { name = "Karthikeya" }
 ]
+
+dependencies = [
+    "moderngl>=5.8,<6.0",
+    "numba>=0.59,<0.66",
+    "opensimplex>=0.4.5,<0.5",
+    "pygame>=2.5,<2.7",
+    "pyglm>=2.7,<3.0",
+]
+
+[tool.setuptools]
+# 👇 THIS LINE FIXES YOUR ERROR
+py-modules = []
+
+[dependency-groups]
+dev = [
+    "ruff>=0.4.0",
+    "pytest>=8.0.0",
+]
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
